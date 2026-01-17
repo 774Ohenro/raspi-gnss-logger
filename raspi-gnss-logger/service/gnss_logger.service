@@ -1,0 +1,28 @@
+
+[Unit]
+# echo "Start unit"
+Description=GNSS LOGGER Autostart
+After=network.target
+
+[Service]
+User=superuser
+ExecStartPre=/usr/bin/echo "Step 1:Starting GNSS logger"
+ExecStartPre=/usr/bin/echo "Step 2:Checking Python Environment"
+# ExecStartPre=/usr/bin/python3 -m pip show pyserial || /usr/bin/python3 -m pip install pyserial --break-system-packages
+# ExecStartPre=/bin/bash -c '/usr/bin/python3 -m pip show pyserial || /usr/bin/python3 -m pip install pyserial'
+ExecStartPre=/usr/bin/echo "Step 3:puserial installedLaunching Logger..."
+
+ExecStart=/usr/bin/python3 /home/superuser/gnss_logger_raspie.py
+#ExecStart=/home/superuser/start_gnss_logger.sh
+
+# WorkingDirectory=/opt/gnss_logger/
+WorkingDirectory=/home/superuser
+Restart=always
+
+StandardInput=null
+StandardOutput=append:/tmp/gnss_logger_stdout.log
+StandardError=append:/tmp/gnss_logger_stderr.log
+
+[Install]
+#echo "start Install"
+WantedBy=multi-user.target
